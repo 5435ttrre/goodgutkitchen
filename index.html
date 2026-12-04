@@ -196,13 +196,14 @@ footer .mailbtn{background:#24392f;margin-bottom:16px}
 .flink{color:#f3cf7a;font-weight:700;white-space:nowrap}
 
 /* ---------- Sticky bar ---------- */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,253,248,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;padding-right:74px!important;background:rgba(255,253,248,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .sticky.on{transform:none}
 .sticky .p{line-height:1.15;white-space:nowrap}
 .sticky .p strong{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;color:var(--green)}
 .sticky .p s{color:#9a9a92;font-size:15px;margin-left:4px}
 .sticky .p small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--terra)}
-.sticky .btn{flex:1;font-size:19px;padding:14px 12px;box-shadow:0 3px 0 var(--terra-d)}
+.sticky .btn{flex:1;max-width:340px;white-space:nowrap;font-size:19px;padding:14px 12px;box-shadow:0 3px 0 var(--terra-d)}
+@media (max-width:480px){.sticky{gap:8px}.sticky .p strong{font-size:23px}.sticky .p s{font-size:13px}.sticky .p small{font-size:12px}.sticky .btn{font-size:17px;padding:14px 10px;letter-spacing:.2px}}
 
 /* ---------- Lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,14,12,.92);display:none;align-items:center;justify-content:center;padding:64px 12px 20px}
@@ -617,8 +618,9 @@ footer{padding-bottom:90px}
   <p>© <span id="yr"></span> The Good Gut Kitchen</p>
 </footer>
 
-<div class="sidebuy" id="sticky">
-  <a class="js-buy" href="#" aria-label="Order now"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg><b>ORDER<br>NOW</b><span class="js-price">$14.99</span></a>
+<div class="sticky" id="sticky">
+  <div class="p"><strong class="js-price">$14.99</strong><s class="js-was">$37.48</s><small class="js-note">Instant download · One-time payment</small></div>
+  <a class="btn js-buy" href="#" aria-label="Order now"><span>ORDER NOW</span></a>
 </div>
 
 
@@ -660,7 +662,7 @@ footer{padding-bottom:90px}
   setMode(saved==='dark'); mb.addEventListener('click',()=>setMode(!document.body.classList.contains('dark')));
 
   // ---------- eBook / printed choice ----------
-  const INFO={ebook:{cta:'GET THE EBOOK',note:'Instant PDF · One-time payment',price:'$14.99',was:'$37.48'},
+  const INFO={ebook:{cta:'GET THE EBOOK',note:'Instant download · One-time payment',price:'$14.99',was:'$37.48'},
               print:{cta:'ORDER PRINTED BOOK',note:'Free shipping to your door',price:'$34.99',was:'$49.99'}};
   let plan='ebook';
   function setPlan(p){if(p==='print'&&!PRINT_AVAILABLE)p='ebook';plan=p;
@@ -768,27 +770,23 @@ footer{padding-bottom:90px}
 
 <!-- ===== Support assistant (left edge, away from bottom corners) ===== -->
 <style>
-.sa-tab{position:fixed;right:18px;bottom:88px;left:auto;top:auto;transform:none;z-index:90;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;width:56px;height:56px;padding:0;font:700 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(20,40,30,.35);transition:transform .25s,box-shadow .25s}
-.sa-tab:hover{box-shadow:0 10px 28px rgba(20,40,30,.4)}.sa-tab:active{transform:scale(.94)}
-.sa-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.sa-tab .sa-pulse{position:absolute;top:2px;right:2px;left:auto;width:11px;height:11px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 2px var(--green)}
-@media (max-width:600px){.sa-tab span.sa-lbl{display:none}.sa-tab{right:14px;bottom:84px;width:52px;height:52px;padding:0}}
-.sa-wrap{position:fixed;inset:0;z-index:95;display:none}
+.sa-tab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;width:50px;height:50px;display:grid;place-items:center;background:var(--green);color:#fff;border:2px solid #fff;border-radius:50%;cursor:pointer;box-shadow:0 6px 18px rgba(20,40,30,.35);transition:transform .2s}
+.sa-tab:hover{transform:scale(1.08)}.sa-tab:active{transform:scale(.95)}
+.sa-tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sa-tab .sa-pulse{position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #fff}
+.sa-wrap{position:fixed;right:0;bottom:0;z-index:95;display:none;pointer-events:none}
 .sa-wrap.on{display:block}
-.sa-back{position:absolute;inset:0;background:rgba(10,20,15,.45);opacity:0;transition:opacity .25s}
-.sa-wrap.on .sa-back{opacity:1}
-.sa-panel{position:absolute;right:18px;bottom:156px;left:auto;top:auto;width:380px;max-width:calc(100vw - 36px);height:min(600px,calc(100vh - 180px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;transform:translateY(16px) scale(.96);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s;font-family:"Source Sans 3",system-ui,sans-serif}
-.sa-wrap.on .sa-panel{transform:translateY(0) scale(1);opacity:1}
-@media (max-width:600px){.sa-panel{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:88vh;border-radius:22px 22px 0 0;transform:translateY(40px)}.sa-wrap.on .sa-panel{transform:none}}
-.sa-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--green);color:#fff}
-.sa-av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.sa-panel{pointer-events:auto;position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));width:320px;max-width:calc(100vw - 24px);height:min(420px,calc(100vh - 150px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden;transform:translateY(16px) scale(.97);transform-origin:bottom right;opacity:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s;font-family:"Source Sans 3",system-ui,sans-serif}
+.sa-wrap.on .sa-panel{transform:none;opacity:1}
+.sa-head{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;background:var(--green);color:#fff}
+.sa-av{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
 .sa-av svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sa-ht{flex:1;line-height:1.2}.sa-ht b{display:block;font-size:18px}.sa-ht small{font-size:14px;opacity:.85;display:flex;align-items:center;gap:6px}
+.sa-ht{flex:1;line-height:1.2}.sa-ht b{display:block;font-size:16px}.sa-ht small{font-size:13px;opacity:.85;display:flex;align-items:center;gap:6px}
 .sa-ht small i{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block}
-.sa-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer}
+.sa-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:20px;font-weight:700;cursor:pointer}
 .sa-x:hover{background:rgba(255,255,255,.28)}
-.sa-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;background:var(--cream)}
-.sa-m{max-width:88%;padding:11px 14px;border-radius:16px;font-size:17px;line-height:1.45;animation:saIn .25s ease}
+.sa-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth;background:var(--cream)}
+.sa-m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.4;animation:saIn .25s ease}
 .sa-m.bot{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:5px}
 .sa-m.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:5px}
 .sa-m a{color:var(--green);font-weight:800}body.dark .sa-m a{color:#9fd6b0}
@@ -799,25 +797,24 @@ footer{padding-bottom:90px}
 @keyframes saIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes saBlink{50%{opacity:0}}
 @keyframes saBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
-.sa-chips{display:flex;flex-direction:column;gap:8px;padding:10px 16px 6px;border-top:1px solid var(--line);background:var(--paper);max-height:30%;overflow-y:auto}
+.sa-chips{display:flex;flex-direction:column;gap:6px;padding:8px 12px 4px;border-top:1px solid var(--line);background:var(--paper);max-height:34%;overflow-y:auto}
 .sa-chips p{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
-.sa-chip{text-align:left;background:var(--sage);color:var(--green);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font:700 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+.sa-chip{text-align:left;background:var(--sage);color:var(--green);border:1px solid var(--line);border-radius:14px;padding:7px 11px;font:700 14px "Source Sans 3",system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
 body.dark .sa-chip{color:#9fd6b0}
 .sa-chip:hover{background:var(--green);color:#fff;transform:translateX(3px)}
 .sa-chip:disabled{opacity:.5;pointer-events:none}
-.sa-form{display:flex;gap:8px;padding:10px 16px 14px;background:var(--paper)}
-.sa-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:16px "Source Sans 3",system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+.sa-form{display:flex;gap:8px;padding:8px 12px 12px;background:var(--paper)}
+.sa-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:16px "Source Sans 3",system-ui,sans-serif;background:var(--cream);color:var(--ink)}
 .sa-form input:focus{outline:2px solid var(--green);outline-offset:1px}
-.sa-form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--terra);color:#fff;cursor:pointer;display:grid;place-items:center}
+.sa-form button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--terra);color:#fff;cursor:pointer;display:grid;place-items:center}
 .sa-form button svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.sa-panel,.sa-back,.sa-tab{transition:none}.sa-m{animation:none}}
 </style>
 
-<button class="sa-tab" id="saOpen" type="button" aria-label="Open support assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.3A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg><span class="sa-lbl">Help</span><i class="sa-pulse"></i></button>
+<button class="sa-tab" id="saOpen" type="button" aria-label="Open support assistant" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.3A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg><i class="sa-pulse"></i></button>
 
 <div class="sa-wrap" id="saWrap" aria-hidden="true">
-  <div class="sa-back" id="saBack"></div>
-  <div class="sa-panel" role="dialog" aria-modal="true" aria-label="Support assistant">
+    <div class="sa-panel" role="dialog" aria-label="Support assistant">
     <div class="sa-head">
       <div class="sa-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
       <div class="sa-ht"><b>Support Assistant</b><small><i></i>Instant answers</small></div>
@@ -854,11 +851,11 @@ body.dark .sa-chip{color:#9fd6b0}
   const wrap=$('#saWrap'),body=$('#saBody'),chips=$('#saChips'),input=$('#saInput');
   let busy=false,started=false,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fill=h=>h.split('MAILLINK').join(mail('Support'));
-  function open(){wrap.classList.add('on');wrap.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  function open(){wrap.classList.add('on');wrap.setAttribute('aria-hidden','false');$('#saOpen').setAttribute('aria-expanded','true');
     if(!started){started=true;bot('Hi! 👋 I can help with downloads, payment and your order. Tap a question below or type your own.');}
-    setTimeout(()=>input.focus({preventScroll:true}),300)}
-  function close(){wrap.classList.remove('on');wrap.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-  $('#saOpen').onclick=open;$('#saClose').onclick=close;$('#saBack').onclick=close;
+    }
+  function close(){wrap.classList.remove('on');wrap.setAttribute('aria-hidden','true');$('#saOpen').setAttribute('aria-expanded','false')}
+  $('#saOpen').onclick=()=>wrap.classList.contains('on')?close():open();$('#saClose').onclick=close;
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('on'))close()});
   const scroll=()=>{body.scrollTop=body.scrollHeight};
   function add(cls){const d=document.createElement('div');d.className='sa-m '+cls;body.appendChild(d);scroll();return d}
