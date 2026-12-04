@@ -203,7 +203,8 @@ footer .mailbtn{background:#24392f;margin-bottom:16px}
 .sticky .p s{color:#9a9a92;font-size:15px;margin-left:4px}
 .sticky .p small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--terra)}
 .sticky .btn{flex:1;max-width:340px;white-space:nowrap;font-size:19px;padding:14px 12px;box-shadow:0 3px 0 var(--terra-d)}
-@media (max-width:480px){.sticky{gap:8px}.sticky .p strong{font-size:23px}.sticky .p s{font-size:13px}.sticky .p small{font-size:12px}.sticky .btn{font-size:17px;padding:14px 10px;letter-spacing:.2px}}
+@media (max-width:480px){.sticky{gap:8px;padding-left:12px!important}.sticky .p{flex:1;min-width:0;white-space:normal}.sticky .p small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.sticky .btn{flex:none;width:auto}.sticky .p strong{font-size:23px}.sticky .p s{font-size:13px}.sticky .p small{font-size:12px}.sticky .btn{font-size:16px;padding:13px 12px;letter-spacing:.2px}}
+@media (max-width:360px){.sticky .p strong{font-size:21px}.sticky .p small{font-size:11px;white-space:normal;line-height:1.15}.sticky .btn{font-size:15px;padding:12px 10px}}
 
 /* ---------- Lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,14,12,.92);display:none;align-items:center;justify-content:center;padding:64px 12px 20px}
@@ -619,7 +620,7 @@ footer{padding-bottom:90px}
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="p"><strong class="js-price">$14.99</strong><s class="js-was">$37.48</s><small class="js-note">Instant download·1 time payment</small></div>
+  <div class="p"><strong class="js-price">$14.99</strong><s class="js-was">$37.48</s><small class="js-bnote">Instant download · any device</small></div>
   <a class="btn js-buy" href="#" aria-label="Order now"><span>ORDER NOW</span></a>
 </div>
 
@@ -662,13 +663,13 @@ footer{padding-bottom:90px}
   setMode(saved==='dark'); mb.addEventListener('click',()=>setMode(!document.body.classList.contains('dark')));
 
   // ---------- eBook / printed choice ----------
-  const INFO={ebook:{cta:'GET THE EBOOK',note:'Instant download · One-time payment',price:'$14.99',was:'$37.48'},
-              print:{cta:'ORDER PRINTED BOOK',note:'Free shipping to your door',price:'$34.99',was:'$49.99'}};
+  const INFO={ebook:{bar:'Instant download · any device',cta:'GET THE EBOOK',note:'Instant download · One-time payment',price:'$14.99',was:'$37.48'},
+              print:{bar:'Free shipping to your door',cta:'ORDER PRINTED BOOK',note:'Free shipping to your door',price:'$34.99',was:'$49.99'}};
   let plan='ebook';
   function setPlan(p){if(p==='print'&&!PRINT_AVAILABLE)p='ebook';plan=p;
     $$('.opt').forEach(o=>{const on=o.dataset.plan===p;o.classList.toggle('on',on);o.querySelector('input').checked=on});
     $$('.js-buy').forEach(a=>{a.href='#buy';a.removeAttribute('target')});
-    $$('.js-cta').forEach(e=>e.textContent=INFO[p].cta); $$('.js-note').forEach(e=>e.textContent=INFO[p].note);
+    $$('.js-cta').forEach(e=>e.textContent=INFO[p].cta); $$('.js-note').forEach(e=>e.textContent=INFO[p].note); $$('.js-bnote').forEach(e=>e.textContent=INFO[p].bar);
     $$('.js-price').forEach(e=>e.textContent=INFO[p].price); $$('.js-was').forEach(e=>e.textContent=INFO[p].was);
   }
   if(!PRINT_AVAILABLE)$$('.opt[data-plan=print]').forEach(o=>{o.setAttribute('aria-disabled','true');o.querySelector('input').disabled=true});
