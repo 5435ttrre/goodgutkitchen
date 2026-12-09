@@ -170,15 +170,16 @@
       </nav>
 
       <!-- Header CTA -->
-      <button
-        type="button"
-        onclick="openCheckoutModal()"
+      <a
+        href="https://gumroad.com/checkout?action=show&controller=links&format=html&id=goodgut&price=1499&product=avuaf&referrer=https%3A%2F%2Fgoodgutkitchen.com%2F&referrer=https%3A%2F%2Fgoodgutkitchen.com%2F&rent=false&wanted=true"
+        target="_blank"
+        rel="noopener noreferrer"
         class="inline-flex items-center justify-center gap-1.5 bg-terracotta hover:bg-terracotta-hover text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-sm transition-all active:scale-[0.98]"
       >
-        <span>Get the eBook</span>
+        <span>Buy eBook</span>
         <span class="opacity-75">—</span>
         <span class="font-bold">$14.99</span>
-      </button>
+      </a>
     </div>
   </header>
 
@@ -257,14 +258,27 @@
 
           <!-- PRIMARY + SECONDARY CTAs -->
           <div class="w-full max-w-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
-            <button
-              type="button"
-              id="hero-cta-btn"
-              onclick="handleHeroCta()"
+            <!-- Active Gumroad Link when eBook is selected -->
+            <a
+              id="hero-cta-ebook"
+              href="https://gumroad.com/checkout?action=show&controller=links&format=html&id=goodgut&price=1499&product=avuaf&referrer=https%3A%2F%2Fgoodgutkitchen.com%2F&referrer=https%3A%2F%2Fgoodgutkitchen.com%2F&rent=false&wanted=true"
+              target="_blank"
+              rel="noopener noreferrer"
               class="flex-1 bg-terracotta hover:bg-terracotta-hover text-white font-semibold py-4 px-6 rounded-2xl shadow-lg shadow-terracotta/20 transition-all active:scale-[0.99] text-center"
             >
-              <span id="hero-cta-main" class="block text-base font-bold">Get the eBook — $14.99</span>
-              <span id="hero-cta-sub" class="block text-[11px] text-white/85 font-normal mt-0.5">Instant PDF · One-time payment</span>
+              <span class="block text-base font-bold">Buy eBook — $14.99</span>
+              <span class="block text-[11px] text-white/85 font-normal mt-0.5">Instant PDF · One-time payment</span>
+            </a>
+
+            <!-- Waitlist Modal Trigger when Printed Book is selected -->
+            <button
+              type="button"
+              id="hero-cta-print"
+              onclick="openWaitlistModal()"
+              class="hidden flex-1 bg-forest hover:bg-forest-light text-white font-semibold py-4 px-6 rounded-2xl shadow-lg shadow-forest/20 transition-all active:scale-[0.99] text-center"
+            >
+              <span class="block text-base font-bold">Join Hardcover Waitlist — $34.99</span>
+              <span class="block text-[11px] text-white/85 font-normal mt-0.5">Hardcover Edition · Be notified first</span>
             </button>
 
             <a
@@ -283,14 +297,15 @@
               US cups &amp; spoons + °F/°C
             </span>
             <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-forest shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              Vegetarian, Quick &amp; Make-ahead tags
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-forest shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              7-Day Money-Back Guarantee
-            </span>
-          </div>
+          <a
+            href="https://gumroad.com/checkout?action=show&controller=links&format=html&id=goodgut&price=1499&product=avuaf&referrer=https%3A%2F%2Fgoodgutkitchen.com%2F&referrer=https%3A%2F%2Fgoodgutkitchen.com%2F&rent=false&wanted=true"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 block w-full text-center bg-terracotta hover:bg-terracotta-hover text-white font-semibold py-4 px-6 rounded-2xl shadow-md shadow-terracotta/20 transition-all active:scale-[0.99]"
+          >
+            Buy eBook Now — $14.99
+          </a>
+        </div>
         </div>
 
         <!-- RIGHT COLUMN: Dynamic Visual (3D Exact PDF Cover OR Lifestyle Hardcover Photo) -->
@@ -946,20 +961,20 @@
             <input type="text" required placeholder="4242 •••• •••• 4242" class="w-full px-4 py-3 rounded-xl border border-forest/20 text-sm focus:outline-none focus:border-forest" />
           </div>
           <button type="submit" class="w-full bg-terracotta hover:bg-terracotta-hover text-white font-semibold py-3.5 rounded-xl shadow-md transition-all">
-            Pay $14.99 &amp; Download PDF
-          </button>
-          <p class="text-[11px] text-center text-muted">7-Day 100% Money-Back Guarantee · For personal use only</p>
-        </form>
-      </div>
-      <div id="checkout-success-view" class="hidden text-center py-4">
-        <div class="w-14 h-14 rounded-full bg-sage text-forest flex items-center justify-center mx-auto mb-4 text-2xl">✓</div>
-        <h3 class="font-serif text-2xl font-semibold text-forest mb-2">Your eBook is Ready!</h3>
-        <p class="text-sm text-muted mb-6">Your 122-page PDF download link has been sent to your inbox. Pick one recipe this week and make it twice!</p>
-        <button type="button" onclick="closeModal('checkout-modal')" class="w-full bg-forest text-oatmeal font-semibold py-3 rounded-xl">Done</button>
-      </div>
+      <a
+        href="https://gumroad.com/checkout?action=show&controller=links&format=html&id=goodgut&price=1499&product=avuaf&referrer=https%3A%2F%2Fgoodgutkitchen.com%2F&referrer=https%3A%2F%2Fgoodgutkitchen.com%2F&rent=false&wanted=true"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 bg-terracotta hover:bg-terracotta-hover text-white text-xs sm:text-sm font-semibold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-sm transition-all active:scale-[0.98]"
+      >
+        Buy eBook — $14.99
+      </a>
     </div>
   </div>
 
+  <!-- =========================================================
+       MODALS: WAITLIST & LIGHTBOX
+  ========================================================== -->
   <!-- Waitlist Modal -->
   <div id="waitlist-modal" class="modal-backdrop fixed inset-0 z-50 bg-forest/60 backdrop-blur-xs flex items-center justify-center p-4" aria-hidden="true">
     <div class="modal-panel bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-forest/10">
@@ -1007,9 +1022,8 @@
       const printBtn = document.getElementById('format-print');
       const radioEbook = document.getElementById('radio-ebook');
       const radioPrint = document.getElementById('radio-print');
-      const ctaBtn = document.getElementById('hero-cta-btn');
-      const ctaMain = document.getElementById('hero-cta-main');
-      const ctaSub = document.getElementById('hero-cta-sub');
+      const ctaEbook = document.getElementById('hero-cta-ebook');
+      const ctaPrint = document.getElementById('hero-cta-print');
       const visualEbook = document.getElementById('hero-visual-ebook');
       const visualPrint = document.getElementById('hero-visual-print');
       const pillEbook = document.getElementById('visual-pill-ebook');
@@ -1028,10 +1042,8 @@
         radioPrint.classList.replace('border-forest', 'border-forest/30');
         radioPrint.firstElementChild.classList.replace('bg-forest', 'bg-transparent');
 
-        ctaBtn.classList.remove('bg-forest', 'hover:bg-forest-light');
-        ctaBtn.classList.add('bg-terracotta', 'hover:bg-terracotta-hover');
-        ctaMain.textContent = 'Get the eBook — $14.99';
-        ctaSub.textContent = 'Instant PDF · One-time payment';
+        ctaEbook.classList.remove('hidden');
+        ctaPrint.classList.add('hidden');
 
         visualEbook.classList.remove('hidden');
         visualPrint.classList.add('hidden');
@@ -1052,10 +1064,8 @@
         radioEbook.classList.replace('border-forest', 'border-forest/30');
         radioEbook.firstElementChild.classList.replace('bg-forest', 'bg-transparent');
 
-        ctaBtn.classList.remove('bg-terracotta', 'hover:bg-terracotta-hover');
-        ctaBtn.classList.add('bg-forest', 'hover:bg-forest-light');
-        ctaMain.textContent = 'Join Hardcover Waitlist — $34.99';
-        ctaSub.textContent = 'Hardcover Edition · Be notified first';
+        ctaPrint.classList.remove('hidden');
+        ctaEbook.classList.add('hidden');
 
         visualPrint.classList.remove('hidden');
         visualEbook.classList.add('hidden');
@@ -1822,14 +1832,6 @@
       item.setAttribute('data-open', item.getAttribute('data-open') === 'true' ? 'false' : 'true');
     }
 
-    function openCheckoutModal() {
-      document.getElementById('checkout-form-view').classList.remove('hidden');
-      document.getElementById('checkout-success-view').classList.add('hidden');
-      const m = document.getElementById('checkout-modal');
-      m.classList.add('open');
-      m.setAttribute('aria-hidden', 'false');
-    }
-
     function openWaitlistModal() {
       document.getElementById('waitlist-form-view').classList.remove('hidden');
       document.getElementById('waitlist-success-view').classList.add('hidden');
@@ -1855,19 +1857,13 @@
       m.setAttribute('aria-hidden', 'true');
     }
 
-    function submitCheckout(e) {
-      e.preventDefault();
-      document.getElementById('checkout-form-view').classList.add('hidden');
-      document.getElementById('checkout-success-view').classList.remove('hidden');
-    }
-
     function submitWaitlist(e) {
       e.preventDefault();
       document.getElementById('waitlist-form-view').classList.add('hidden');
       document.getElementById('waitlist-success-view').classList.remove('hidden');
     }
 
-    ['checkout-modal', 'waitlist-modal', 'lightbox-modal'].forEach(id => {
+    ['waitlist-modal', 'lightbox-modal'].forEach(id => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
